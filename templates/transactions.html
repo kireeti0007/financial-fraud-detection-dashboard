@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction Audit Trail & Feedback Loop - Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold text-white mb-1">
+            <i class="fa-solid fa-list-check text-cyan me-2"></i> Transaction Audit Trail & Investigator Feedback
+        </h3>
+        <p class="text-secondary mb-0">
+            Search, filter, and inspect scored transactions. Submit verified ground-truth labels to feed the adaptive retraining loop.
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="badge bg-dark border border-secondary text-secondary px-3 py-2 font-monospace" id="paginationInfo">
+            Loading audit records...
+        </span>
+    </div>
+</div>
+
+<!-- Filters Bar -->
+<div class="cyber-card p-3 mb-4">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" class="form-control cyber-input font-monospace" id="searchInput" placeholder="Search by TX ID, Sender, or Recipient...">
+        </div>
+        <div class="col-md-3">
+            <select class="form-select cyber-input" id="filterTierSelect">
+                <option value="">All Risk Tiers</option>
+                <option value="CRITICAL">CRITICAL RISK (&gt;85%)</option>
+                <option value="HIGH">HIGH RISK (60-85%)</option>
+                <option value="MEDIUM">MEDIUM RISK (25-60%)</option>
+                <option value="LOW">LOW RISK (&lt;25%)</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select cyber-input" id="filterTypeSelect">
+                <option value="">All Channels</option>
+                <option value="TRANSFER">TRANSFER</option>
+                <option value="CASH_OUT">CASH_OUT</option>
+                <option value="PAYMENT">PAYMENT</option>
+                <option value="CASH_IN">CASH_IN</option>
+                <option value="DEBIT">DEBIT</option>
+            </select>
+        </div>
+        <div class="col-md-2" id="paginationButtonsContainer">
+            <!-- Prev / Next buttons -->
+        </div>
+    </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="cyber-card">
+    <div class="table-responsive">
+        <table class="table cyber-table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Timestamp</th>
+                    <th>Channel</th>
+                    <th>Amount</th>
+                    <th>Counterparties</th>
+                    <th>Risk Classification</th>
+                    <th>Audit Status</th>
+                    <th>Investigator Action</th>
+                </tr>
+            </thead>
+            <tbody id="auditTableTbody">
+                <tr>
+                    <td colspan="8" class="text-center text-secondary py-4">Loading audit trail records...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

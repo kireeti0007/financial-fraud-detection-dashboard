@@ -1,0 +1,87 @@
+[
+    {
+        "id": "legit_coffee",
+        "name": "Standard Coffee Shop POS Purchase",
+        "description": "Routine small everyday payment to merchant during daytime hours.",
+        "expected": "Legitimate (Low Risk)",
+        "data": {
+            "step": 14,
+            "type": "PAYMENT",
+            "amount": 42.5,
+            "nameOrig": "C1948201",
+            "oldbalanceOrg": 2450.0,
+            "newbalanceOrig": 2407.5,
+            "nameDest": "M9283741",
+            "oldbalanceDest": 0.0,
+            "newbalanceDest": 0.0
+        }
+    },
+    {
+        "id": "legit_salary",
+        "name": "Monthly Salary Deposit (CASH_IN)",
+        "description": "Legitimate payroll transfer into customer account during business hours.",
+        "expected": "Legitimate (Low Risk)",
+        "data": {
+            "step": 10,
+            "type": "CASH_IN",
+            "amount": 4850.0,
+            "nameOrig": "C5541092",
+            "oldbalanceOrg": 3100.0,
+            "newbalanceOrig": 7950.0,
+            "nameDest": "C8839201",
+            "oldbalanceDest": 45000.0,
+            "newbalanceDest": 40150.0
+        }
+    },
+    {
+        "id": "fraud_drain",
+        "name": "Account Liquidation Transfer (Compromised Account)",
+        "description": "Attacker drains 100% of victim balance via wire transfer to fresh empty destination.",
+        "expected": "Fraudulent (Critical Risk)",
+        "data": {
+            "step": 3,
+            "type": "TRANSFER",
+            "amount": 284000.0,
+            "nameOrig": "C8392019",
+            "oldbalanceOrg": 284000.0,
+            "newbalanceOrig": 0.0,
+            "nameDest": "C1029384",
+            "oldbalanceDest": 0.0,
+            "newbalanceDest": 284000.0
+        }
+    },
+    {
+        "id": "fraud_night_cashout",
+        "name": "Late-Night Urgent ATM / Agent Cash-Out",
+        "description": "High value cash withdrawal in middle of the night draining entire funds immediately.",
+        "expected": "Fraudulent (High/Critical Risk)",
+        "data": {
+            "step": 2,
+            "type": "CASH_OUT",
+            "amount": 165000.0,
+            "nameOrig": "C9981240",
+            "oldbalanceOrg": 165000.0,
+            "newbalanceOrig": 0.0,
+            "nameDest": "C3391024",
+            "oldbalanceDest": 0.0,
+            "newbalanceDest": 0.0
+        }
+    },
+    {
+        "id": "borderline_transfer",
+        "name": "Unusual Medium-Sized Transfer",
+        "description": "Medium-to-high transfer amount with partial balance remainder, triggering manual step-up review.",
+        "expected": "Medium / Elevated Risk",
+        "data": {
+            "step": 22,
+            "type": "TRANSFER",
+            "amount": 62000.0,
+            "nameOrig": "C4421098",
+            "oldbalanceOrg": 95000.0,
+            "newbalanceOrig": 33000.0,
+            "nameDest": "C7741029",
+            "oldbalanceDest": 5000.0,
+            "newbalanceDest": 67000.0
+        }
+    }
+]

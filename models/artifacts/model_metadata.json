@@ -1,0 +1,255 @@
+{
+    "version": "1.2",
+    "active_model_name": "XGBoost Adaptive (v1.2)",
+    "trained_timestamp": "2026-11-16 09:03:26",
+    "training_samples": 20030,
+    "new_samples_added": 30,
+    "test_samples": 5000,
+    "features": [
+        "step",
+        "amount",
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest",
+        "errorBalanceOrig",
+        "errorBalanceDest",
+        "balanceOrigRatio",
+        "balanceDestRatio",
+        "hourOfDay",
+        "isZeroOldOrig",
+        "isZeroNewOrig",
+        "isZeroOldDest",
+        "isZeroNewDest",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "metrics": {
+        "model_name": "XGBoost Adaptive",
+        "accuracy": 0.9998,
+        "precision": 0.9868,
+        "recall": 1.0,
+        "f1_score": 0.9934,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9998,
+        "false_positive_rate": 0.0002,
+        "confusion_matrix": {
+            "tn": 4924,
+            "fp": 1,
+            "fn": 0,
+            "tp": 75
+        },
+        "latency_ms": 5.755,
+        "latency_p95_ms": 8.977,
+        "memory_mb": 0.156,
+        "roc_curve": [
+            {
+                "fpr": 0.0,
+                "tpr": 0.0
+            },
+            {
+                "fpr": 0.0,
+                "tpr": 0.6267
+            },
+            {
+                "fpr": 0.0002,
+                "tpr": 0.9867
+            },
+            {
+                "fpr": 0.0039,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0073,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0124,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0146,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0187,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0303,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0345,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0426,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0477,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0514,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0571,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0611,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.067,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.0749,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.1036,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.1092,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.1208,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.1446,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.1866,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.2357,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 0.348,
+                "tpr": 1.0
+            },
+            {
+                "fpr": 1.0,
+                "tpr": 1.0
+            }
+        ],
+        "pr_curve": [
+            {
+                "recall": 1.0,
+                "precision": 0.015
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.0455
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.0637
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.0948
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.1124
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.125
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.1689
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.1875
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.2044
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.2206
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.2373
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.2577
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.2757
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.3086
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.3348
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.4573
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.5282
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.5725
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.7212
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.8152
+            },
+            {
+                "recall": 1.0,
+                "precision": 0.9259
+            },
+            {
+                "recall": 0.9733,
+                "precision": 1.0
+            },
+            {
+                "recall": 0.8133,
+                "precision": 1.0
+            },
+            {
+                "recall": 0.6533,
+                "precision": 1.0
+            },
+            {
+                "recall": 0.0,
+                "precision": 1.0
+            }
+        ]
+    },
+    "previous_f1": 0.9934,
+    "f1_improvement": 0.0
+}

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: fraud-detection-dashboard
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python database.py && gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: FRAUD_DATABASE_PATH
+        value: /var/data/fraud_detection.db
+      - key: FRAUD_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: FRAUD_DEMO_PASSWORD
+        sync: false
+    disk:
+      name: fraud-detection-data
+      mountPath: /var/data
+      sizeGB: 1

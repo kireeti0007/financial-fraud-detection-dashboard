@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Model Comparison & Research Benchmarks - Adaptive & Explainable AI{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold text-white mb-1">
+            <i class="fa-solid fa-scale-balanced text-blue me-2"></i> Machine Learning Benchmark & Algorithmic Comparison
+        </h3>
+        <p class="text-secondary mb-0">
+            Empirical evaluation comparing supervised (Logistic Regression, Random Forest, XGBoost) and unsupervised (Isolation Forest) algorithms on imbalanced financial transaction data.
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="badge bg-dark border border-cyan text-cyan px-3 py-2 font-monospace">
+            SMOTE Imbalance Resampling: Active
+        </span>
+    </div>
+</div>
+
+<!-- Comparison Metrics Table -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="cyber-card">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-table text-cyan me-2"></i> Multi-Model Experimental Evaluation</span>
+                <span class="badge bg-dark text-cyan border border-cyan-subtle">Holdout Test Set (N=5,000)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table cyber-table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>ROC-AUC</th>
+                            <th>PR-AUC</th>
+                            <th>FPR</th>
+                            <th>Latency</th>
+                            <th>Memory</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTbody">
+                        <tr>
+                            <td colspan="10" class="text-center text-secondary py-4">Loading benchmark evaluation metrics...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-3 bg-dark-subtle border-top border-secondary-subtle">
+                <small class="text-secondary">
+                    <i class="fa-solid fa-lightbulb text-amber me-1"></i>
+                    <strong>Critical Research Insight on Imbalanced Datasets:</strong> In financial fraud detection (where fraud is ~1.5%), naive accuracy is deceptive (a dummy model predicting all legitimate achieves 98.5% accuracy but catches 0 frauds). Precision, Recall, F1-Score, and PR-AUC are the decisive metrics.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confusion Matrices Grid -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-border-all text-cyan me-2"></i> Confusion Matrices (Test Benchmark)</h5>
+        <div class="row" id="confusionMatrixContainer">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</div>
+
+<!-- Multi-Dimensional Radar and Latency/Memory Charts -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header">
+                <span class="fw-bold text-white"><i class="fa-solid fa-chart-radar text-cyan me-2"></i> Multi-Dimensional Performance Radar</span>
+            </div>
+            <div class="p-3" style="height: 340px;">
+                <canvas id="modelRadarChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header">
+                <span class="fw-bold text-white"><i class="fa-solid fa-stopwatch-20 text-purple me-2"></i> Inference Latency (ms) & Memory Footprint</span>
+            </div>
+            <div class="p-3" style="height: 340px;">
+                <canvas id="latencyMemoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ROC Curve and PR Curve Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <span class="fw-bold text-white"><i class="fa-solid fa-chart-line text-cyan me-2"></i> Receiver Operating Characteristic (ROC) Curve</span>
+            </div>
+            <div class="p-3" style="height: 320px;">
+                <canvas id="rocCurveChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <span class="fw-bold text-white"><i class="fa-solid fa-chart-line text-emerald me-2"></i> Precision-Recall (PR) Curve</span>
+            </div>
+            <div class="p-3" style="height: 320px;">
+                <canvas id="prCurveChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Architectural Innovation Highlights -->
+<div class="row">
+    <div class="col-12">
+        <div class="cyber-card p-4">
+            <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-graduation-cap text-cyan me-2"></i> Engineering Contributions & Research Summary</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary-subtle h-100">
+                        <h6 class="text-cyan fw-bold"><i class="fa-solid fa-balance-scale me-1"></i> Class Imbalance Mitigation</h6>
+                        <p class="small text-secondary mb-0">
+                            Implemented SMOTE (Synthetic Minority Over-sampling Technique) to synthetically amplify fraud samples without simple duplication, avoiding overfitting while expanding minority decision boundaries.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary-subtle h-100">
+                        <h6 class="text-purple fw-bold"><i class="fa-solid fa-eye me-1"></i> Post-Hoc Explainability (XAI)</h6>
+                        <p class="small text-secondary mb-0">
+                            Eliminated black-box opacity through TreeSHAP game-theoretic Shapley values, proving feature credit allocations mathematically for compliance and anti-money laundering (AML) governance.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary-subtle h-100">
+                        <h6 class="text-emerald fw-bold"><i class="fa-solid fa-tachograph-digital me-1"></i> Sub-20ms Real-Time Inference</h6>
+                        <p class="small text-secondary mb-0">
+                            Engineered vector feature extraction and optimized tree depth ensuring individual transaction evaluations finish in under 15ms with low memory footprint (~0.05MB), ready for banking SLAs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

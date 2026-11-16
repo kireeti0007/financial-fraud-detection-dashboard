@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Overview - Adaptive & Explainable AI Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold text-white mb-1">
+            <i class="fa-solid fa-gauge-high text-cyan me-2"></i> Security Operations Command Center
+        </h3>
+        <p class="text-secondary mb-0">
+            Real-time financial transaction monitoring, adaptive learning status, and SHAP explainability stream.
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="/real-time" class="btn btn-primary px-3 me-2" style="background-color: var(--neon-blue); border: none;">
+            <i class="fa-solid fa-bolt me-1"></i> Score Transaction
+        </a>
+        <a href="/batch-upload" class="btn btn-outline-info px-3">
+            <i class="fa-solid fa-file-arrow-up me-1"></i> Batch Upload
+        </a>
+    </div>
+</div>
+
+<!-- KPI Cards Row -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-blue">
+            <div class="kpi-label">Total Transactions</div>
+            <div class="kpi-value text-white" id="kpiTotalTx">0</div>
+            <div class="kpi-sub"><i class="fa-solid fa-database me-1"></i> Live Audit Trail</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-emerald">
+            <div class="kpi-label">Legitimate Verified</div>
+            <div class="kpi-value text-emerald" id="kpiLegitTx">0</div>
+            <div class="kpi-sub"><i class="fa-solid fa-circle-check me-1"></i> Low Risk Clearance</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-crimson">
+            <div class="kpi-label">Fraud Flagged</div>
+            <div class="kpi-value text-crimson" id="kpiFraudTx">0</div>
+            <div class="kpi-sub"><i class="fa-solid fa-shield-virus me-1"></i> Critical / High Risk</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Fraud Detection Rate</div>
+            <div class="kpi-value text-amber" id="kpiFraudRate">0%</div>
+            <div class="kpi-sub"><i class="fa-solid fa-percent me-1"></i> Imbalance Baseline 1.5%</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-cyan">
+            <div class="kpi-label">Avg Inference Latency</div>
+            <div class="kpi-value text-cyan" id="kpiAvgLatency">0 ms</div>
+            <div class="kpi-sub"><i class="fa-solid fa-stopwatch me-1"></i> Sub-20ms SLA Guarantee</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-sm-6">
+        <div class="kpi-card kpi-purple">
+            <div class="kpi-label">Active Model Engine</div>
+            <div class="kpi-value text-purple fs-4" id="kpiModelName">XGBoost</div>
+            <div class="kpi-sub"><i class="fa-solid fa-microchip me-1"></i> Continuous Retraining</div>
+        </div>
+    </div>
+</div>
+
+<!-- Middle Charts Row -->
+<div class="row g-4 mb-4">
+    <!-- Risk Tier Distribution Chart -->
+    <div class="col-lg-5">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-chart-pie text-cyan me-2"></i> Fraud Risk Tier Distribution</span>
+                <span class="badge bg-dark text-cyan border border-cyan-subtle">Real-Time</span>
+            </div>
+            <div class="p-3" style="height: 300px;">
+                <canvas id="riskDistributionChart"></canvas>
+            </div>
+            <div class="p-3 border-top border-secondary-subtle">
+                <div class="d-flex justify-content-around text-center small">
+                    <div><span class="badge badge-tier-LOW">LOW</span> <div class="text-secondary mt-1">Allow Instant</div></div>
+                    <div><span class="badge badge-tier-MEDIUM">MEDIUM</span> <div class="text-secondary mt-1">Step-Up Auth</div></div>
+                    <div><span class="badge badge-tier-HIGH">HIGH</span> <div class="text-secondary mt-1">Manual Hold</div></div>
+                    <div><span class="badge badge-tier-CRITICAL">CRITICAL</span> <div class="text-secondary mt-1">Block Immediate</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Alerts & Quick Intelligence -->
+    <div class="col-lg-7">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-bell text-crimson me-2"></i> High-Priority Fraud Incidents</span>
+                <span class="badge bg-danger pulse-glow"><i class="fa-solid fa-circle-exclamation me-1"></i> Active Defense</span>
+            </div>
+            <div class="p-3">
+                <div id="alertsFeedContainer">
+                    <div class="text-center py-4 text-secondary">
+                        <div class="spinner-border spinner-border-sm text-cyan me-2"></div> Scanning transaction stream...
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-top border-secondary-subtle bg-dark-subtle d-flex justify-content-between align-items-center">
+                <small class="text-secondary"><i class="fa-solid fa-circle-info me-1"></i> High-risk incidents trigger instant audit and notification.</small>
+                <a href="/transactions" class="btn btn-sm btn-outline-secondary">View Full Alert Log</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Transactions Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="cyber-card">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-list-check text-cyan me-2"></i> Recent Transaction Stream</span>
+                <a href="/transactions" class="btn btn-sm btn-outline-info">View All Transactions <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            <div class="table-responsive">
+                <table class="table cyber-table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Channel Type</th>
+                            <th>Amount</th>
+                            <th>Counterparties</th>
+                            <th>Risk Tier</th>
+                            <th>Probability</th>
+                            <th>Latency</th>
+                            <th>Audit Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTransactionsTbody">
+                        <tr>
+                            <td colspan="8" class="text-center text-secondary py-4">Loading transaction stream...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

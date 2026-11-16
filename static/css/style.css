@@ -1,0 +1,347 @@
+:root {
+    --bg-dark: #070d18;
+    --bg-card: #0f1c30;
+    --bg-card-hover: #14243d;
+    --border-color: #1a3254;
+    --border-glow: rgba(0, 245, 212, 0.3);
+    
+    --cyan-glow: #00f5d4;
+    --neon-blue: #3a86ff;
+    --crimson-alert: #ff0054;
+    --emerald-safe: #10b981;
+    --amber-warning: #ffbe0b;
+    --purple-xai: #9d4edd;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+}
+
+body.cyber-body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(58, 134, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 245, 212, 0.04) 0%, transparent 40%);
+    background-attachment: fixed;
+}
+
+/* Typography & Monospace */
+.font-monospace {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+.text-cyan { color: var(--cyan-glow) !important; }
+.text-blue { color: var(--neon-blue) !important; }
+.text-emerald { color: var(--emerald-safe) !important; }
+.text-crimson { color: var(--crimson-alert) !important; }
+.text-amber { color: var(--amber-warning) !important; }
+.text-purple { color: var(--purple-xai) !important; }
+
+/* Navbar */
+.cyber-navbar {
+    background: rgba(11, 20, 38, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-shield {
+    font-size: 1.6rem;
+}
+
+.brand-title {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.brand-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cyber-navbar .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.cyber-navbar .nav-link:hover,
+.cyber-navbar .nav-link.active {
+    color: #ffffff;
+    background: rgba(58, 134, 255, 0.12);
+    border: 1px solid rgba(58, 134, 255, 0.25);
+}
+
+/* Online Pulse */
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-indicator.online {
+    background-color: var(--cyan-glow);
+    box-shadow: 0 0 10px var(--cyan-glow);
+    animation: pulseOnline 2s infinite;
+}
+
+@keyframes pulseOnline {
+    0% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(0, 245, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0); }
+}
+
+.pulse-glow {
+    animation: shieldGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes shieldGlow {
+    from { text-shadow: 0 0 5px var(--cyan-glow); }
+    to { text-shadow: 0 0 18px var(--cyan-glow), 0 0 30px var(--neon-blue); }
+}
+
+/* Cyber Cards */
+.cyber-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-card:hover {
+    border-color: rgba(58, 134, 255, 0.45);
+}
+
+.cyber-card-header {
+    background: rgba(16, 30, 53, 0.5);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.kpi-card.kpi-cyan::before { background: var(--cyan-glow); }
+.kpi-card.kpi-crimson::before { background: var(--crimson-alert); }
+.kpi-card.kpi-emerald::before { background: var(--emerald-safe); }
+.kpi-card.kpi-blue::before { background: var(--neon-blue); }
+.kpi-card.kpi-amber::before { background: var(--amber-warning); }
+.kpi-card.kpi-purple::before { background: var(--purple-xai); }
+
+.kpi-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0.3rem 0;
+}
+
+.kpi-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* Risk Badges */
+.badge-tier-LOW {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-tier-MEDIUM {
+    background: rgba(255, 190, 11, 0.15);
+    color: #ffbe0b;
+    border: 1px solid rgba(255, 190, 11, 0.4);
+}
+
+.badge-tier-HIGH {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.badge-tier-CRITICAL {
+    background: rgba(255, 0, 84, 0.18);
+    color: #ff0054;
+    border: 1px solid rgba(255, 0, 84, 0.5);
+    animation: flashAlert 2s infinite;
+}
+
+@keyframes flashAlert {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 84, 0.4); }
+    50% { box-shadow: 0 0 12px 2px rgba(255, 0, 84, 0.6); }
+}
+
+/* Cyber Tables */
+.cyber-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-color);
+}
+
+.cyber-table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    background: rgba(15, 28, 48, 0.6);
+    border-bottom: 2px solid var(--border-color);
+    padding: 0.85rem;
+}
+
+.cyber-table td {
+    padding: 0.85rem;
+    font-size: 0.88rem;
+    vertical-align: middle;
+}
+
+.cyber-table tbody tr:hover {
+    background: rgba(58, 134, 255, 0.05);
+}
+
+/* Input Fields */
+.cyber-input {
+    background: #091322 !important;
+    border: 1px solid var(--border-color) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.cyber-input:focus {
+    border-color: var(--cyan-glow) !important;
+    box-shadow: 0 0 10px rgba(0, 245, 212, 0.25) !important;
+}
+
+/* Preset Buttons */
+.preset-btn {
+    background: rgba(20, 36, 61, 0.7);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.82rem;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    background: rgba(58, 134, 255, 0.15);
+    border-color: var(--neon-blue);
+    color: #ffffff;
+}
+
+.preset-btn.active {
+    background: rgba(0, 245, 212, 0.15);
+    border-color: var(--cyan-glow);
+    color: var(--cyan-glow);
+}
+
+/* Risk Score Dial Gauge */
+.score-circle-container {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto;
+}
+
+.score-circle-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score-value {
+    font-size: 2.3rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+/* SHAP Waterfall and Contribution Bars */
+.shap-contrib-bar-pos {
+    background: linear-gradient(90deg, rgba(255, 0, 84, 0.4), var(--crimson-alert));
+    height: 14px;
+    border-radius: 4px;
+}
+
+.shap-contrib-bar-neg {
+    background: linear-gradient(90deg, var(--emerald-safe), rgba(16, 185, 129, 0.4));
+    height: 14px;
+    border-radius: 4px;
+}
+
+/* Terminal Console Box */
+.terminal-box {
+    background: #050a12;
+    border: 1px solid #1a2a44;
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #93c5fd;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.terminal-line {
+    margin-bottom: 0.35rem;
+}
+
+.terminal-line::before {
+    content: ">> ";
+    color: var(--cyan-glow);
+}
+
+/* Footer */
+.cyber-footer {
+    border-top: 1px solid var(--border-color);
+    background: rgba(7, 13, 24, 0.95);
+}

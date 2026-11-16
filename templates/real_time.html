@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Real-Time Fraud Detection Simulator - Adaptive & Explainable AI{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold text-white mb-1">
+            <i class="fa-solid fa-bolt text-amber me-2"></i> Real-Time Transaction Scoring Engine
+        </h3>
+        <p class="text-secondary mb-0">
+            Submit live transaction payloads for immediate XGBoost classification, SHAP attribution, and sub-20ms fraud risk scoring.
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="badge bg-dark border border-cyan text-cyan px-3 py-2 font-monospace">
+            <i class="fa-solid fa-server me-1"></i> Active Model: XGBoost v1.0
+        </span>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Input Form & Sample Presets -->
+    <div class="col-lg-6">
+        <!-- Sample Presets Card -->
+        <div class="cyber-card mb-4">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-wand-magic-sparkles text-cyan me-2"></i> Quick Test Presets (1-Click Fill)</span>
+                <span class="badge bg-secondary-subtle text-secondary small">Pre-Configured Scenarios</span>
+            </div>
+            <div class="p-3">
+                <div id="samplePresetsContainer">
+                    <div class="text-center py-2 text-secondary">
+                        <div class="spinner-border spinner-border-sm text-cyan me-2"></div> Loading scenario presets...
+                    </div>
+                </div>
+                <div id="presetStatusBanner" class="alert alert-info py-2 px-3 small mt-2 d-none"></div>
+            </div>
+        </div>
+
+        <!-- Transaction Input Form -->
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <span class="fw-bold text-white"><i class="fa-solid fa-file-invoice-dollar text-cyan me-2"></i> Transaction Details Form</span>
+            </div>
+            <div class="p-4">
+                <form id="realtimeForm">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Transaction Type <span class="text-danger">*</span></label>
+                            <select class="form-select cyber-input" id="typeInput" required>
+                                <option value="TRANSFER">TRANSFER (High Risk Channel)</option>
+                                <option value="CASH_OUT">CASH_OUT (Urgent Withdrawal)</option>
+                                <option value="PAYMENT" selected>PAYMENT (Merchant POS)</option>
+                                <option value="CASH_IN">CASH_IN (Deposit)</option>
+                                <option value="DEBIT">DEBIT (Standard Bank Debit)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Transaction Amount ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" class="form-control cyber-input font-monospace" id="amountInput" value="42.50" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small">Time Step (1 hr unit)</label>
+                            <input type="number" class="form-control cyber-input font-monospace" id="stepInput" value="14" required>
+                            <small class="text-muted d-block mt-1 font-monospace">Hour: 14:00</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small">Sender Account ID</label>
+                            <input type="text" class="form-control cyber-input font-monospace" id="nameOrigInput" value="C1948201">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small">Recipient Account ID</label>
+                            <input type="text" class="form-control cyber-input font-monospace" id="nameDestInput" value="M9283741">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Sender Initial Balance ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" class="form-control cyber-input font-monospace" id="oldbalanceOrgInput" value="2450.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Sender Post Balance ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" class="form-control cyber-input font-monospace" id="newbalanceOrigInput" value="2407.50" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Recipient Initial Balance ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" class="form-control cyber-input font-monospace" id="oldbalanceDestInput" value="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small">Recipient Post Balance ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" class="form-control cyber-input font-monospace" id="newbalanceDestInput" value="0.00" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-6" id="submitTxBtn" style="background-color: var(--neon-blue); border: none;">
+                        <i class="fa-solid fa-microchip me-2"></i> Execute Real-Time Fraud Analysis
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Real-Time Scoring Output & SHAP Breakdown -->
+    <div class="col-lg-6">
+        <!-- Results Card (initially visible or populated) -->
+        <div class="cyber-card mb-4" id="resultsCard">
+            <div class="cyber-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="fa-solid fa-shield-halved text-cyan me-2"></i> Real-Time AI Verdict</span>
+                <span id="riskTierBadge" class="badge badge-tier-LOW px-3 py-2 fs-6">LOW RISK - LEGITIMATE</span>
+            </div>
+            <div class="p-4">
+                <!-- Gauge Dial & Performance Metric Row -->
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-5 text-center">
+                        <div class="score-circle-container">
+                            <div class="score-circle-inner">
+                                <div class="score-value text-emerald" id="scoreValueDisplay">1.2%</div>
+                                <div class="score-label">Fraud Probability</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="p-3 bg-dark-subtle rounded border border-secondary-subtle">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-secondary small">Transaction ID:</span>
+                                <span class="font-monospace text-cyan fw-bold" id="resTxId">TXN-READY</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-secondary small">Inference Latency:</span>
+                                <span class="font-monospace text-emerald fw-bold" id="resLatency">12.4 ms</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-secondary small">Memory Footprint:</span>
+                                <span class="font-monospace text-light fw-bold" id="resMemory">0.05 MB</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-secondary small">Action Protocol:</span>
+                                <span class="badge bg-dark border border-secondary text-cyan" id="resAction">ALLOW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Natural Language Executive Summary -->
+                <div class="mb-4">
+                    <h6 class="text-white fw-bold mb-2">
+                        <i class="fa-solid fa-brain text-purple me-1"></i> Explainable AI (XAI) Executive Audit:
+                    </h6>
+                    <div class="p-3 bg-dark rounded border border-secondary-subtle small text-light mb-2" id="explanationSummaryText">
+                        Submit a transaction to generate a SHAP mathematical explanation and plain-English reasoning audit.
+                    </div>
+                    <div class="alert alert-info py-2 px-3 small mb-0">
+                        <strong>Recommended Protocol:</strong> <span id="explanationRecommendationText">Standard verification pipeline.</span>
+                    </div>
+                </div>
+
+                <!-- Inline SHAP Feature Contribution Chart -->
+                <div>
+                    <h6 class="text-white fw-bold mb-2">
+                        <i class="fa-solid fa-chart-simple text-cyan me-1"></i> Key Feature SHAP Attribution Breakdown:
+                    </h6>
+                    <p class="small text-secondary mb-2">
+                        <span class="text-crimson fw-bold">■ Red bars:</span> Increase Fraud Risk &nbsp;|&nbsp; 
+                        <span class="text-emerald fw-bold">■ Green bars:</span> Mitigate Risk / Support Legitimacy
+                    </p>
+                    <div style="height: 240px;">
+                        <canvas id="shapInlineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Contributing Factors Lists -->
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-2">
+                        <div class="small fw-bold text-danger mb-1"><i class="fa-solid fa-plus-circle me-1"></i> Top Risk Drivers:</div>
+                        <ul class="small ps-3 text-secondary" id="keyRiskList">
+                            <li>Awaiting execution...</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <div class="small fw-bold text-success mb-1"><i class="fa-solid fa-minus-circle me-1"></i> Top Trust Drivers:</div>
+                        <ul class="small ps-3 text-secondary" id="keyTrustList">
+                            <li>Awaiting execution...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
