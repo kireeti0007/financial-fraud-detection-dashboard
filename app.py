@@ -59,9 +59,21 @@ def load_system_artifacts():
         PREPROCESSOR = FraudDataPreprocessor.load(config.PREPROCESSOR_PATH)
         print("Loaded preprocessor successfully.")
 
-    if config.SHAP_EXPLAINER_PATH.exists():
-        SHAP_EXPLAINER = FraudSHAPExplainer.load(config.SHAP_EXPLAINER_PATH)
-        print("Loaded SHAP explainer successfully.")
+    if (
+        ACTIVE_MODEL is not None
+        and PREPROCESSOR is not None
+        and config.TRAIN_DATASET_PATH.exists()
+    ):
+        training_data = pd.read_csv(config.TRAIN_DATASET_PATH)
+        background_data = training_data.sample(
+            n=min(100, len(training_data)),
+            random_state=42,
+        )
+        SHAP_EXPLAINER = FraudSHAPExplainer(
+            ACTIVE_MODEL,
+            PREPROCESSOR.transform(background_data),
+        )
+        print("Rebuilt SHAP explainer from the active model and training data.")
 
     if config.METADATA_PATH.exists():
         with open(config.METADATA_PATH, "r") as f:

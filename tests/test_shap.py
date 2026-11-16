@@ -2,6 +2,7 @@ import unittest
 import pandas as pd
 from pathlib import Path
 import sys
+import joblib
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(BASE_DIR))
@@ -14,7 +15,16 @@ class TestSHAPExplainability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.preprocessor = FraudDataPreprocessor.load(config.PREPROCESSOR_PATH)
-        cls.explainer = FraudSHAPExplainer.load(config.SHAP_EXPLAINER_PATH)
+        cls.model = joblib.load(config.ACTIVE_MODEL_PATH)
+        training_data = pd.read_csv(config.TRAIN_DATASET_PATH)
+        background_data = training_data.sample(
+            n=min(100, len(training_data)),
+            random_state=42,
+        )
+        cls.explainer = FraudSHAPExplainer(
+            cls.model,
+            cls.preprocessor.transform(background_data),
+        )
 
     def test_shap_explanation_structure(self):
         fraud_tx = {
